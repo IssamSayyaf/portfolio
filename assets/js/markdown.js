@@ -15,6 +15,7 @@
      > quote                 blockquote
      ```lang … ```           code block (copy button + language label)
      ```{note} Title … ```   admonition: note tip warning important seealso
+     ```mermaid … ```        diagram, drawn by mermaid (loaded on demand)
      | a | b |               tables
      $x$ and $$x$$           maths, passed through to MathJax
      ---                     horizontal rule
@@ -154,6 +155,14 @@
            '<pre><code>' + escapeHtml(code) + '</code></pre></div>';
   }
 
+  /* The source is escaped, not parsed: mermaid reads it back with textContent,
+     which unescapes it again. Nothing is executed here — post.js fetches the
+     library only when a page actually contains one of these. */
+  function mermaidBlock(code) {
+    return '<div class="mermaid-wrapper"><pre class="mermaid">' +
+           escapeHtml(code) + '</pre></div>';
+  }
+
   function tableBlock(rows) {
     var header = rows[0];
     var body = rows.slice(2);
@@ -281,6 +290,8 @@
                      renderInline(label) + '</p><div class="admonition-body">' +
                      inner.html + '</div></div>');
           }
+        } else if (/^mermaid$/i.test(info.split(/\s+/)[0])) {
+          out.push(mermaidBlock(buf.join('\n')));
         } else {
           out.push(codeBlock(info.split(/\s+/)[0], buf.join('\n')));
         }

@@ -338,6 +338,39 @@ h3:hover .headerlink, h4:hover .headerlink { opacity: 0.55; }
   font-size: 1em;
 }
 
+/* --- Diagrams (mermaid) ---------------------------------------------------- */
+
+.mermaid-wrapper {
+  margin: 0 0 1.4rem;
+  overflow-x: auto;
+  text-align: center;
+}
+.bd-content pre.mermaid {
+  margin: 0;
+  padding: 0;
+  font-family: var(--bk-sans);
+  background: none;
+  border: 0;
+  text-align: center;
+  visibility: hidden;   /* the source would otherwise flash before it is drawn */
+}
+.bd-content pre.mermaid[data-processed="true"] { visibility: visible; }
+.bd-content pre.mermaid svg { max-width: 100%; height: auto; }
+
+/* CDN blocked, offline, or a diagram that does not parse: show the source
+   rather than leave a gap. */
+.bd-content pre.mermaid.mermaid-failed {
+  visibility: visible;
+  padding: 1rem;
+  font-family: var(--bk-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: left;
+  background: var(--bk-code-bg);
+  border: 1px solid var(--bk-border);
+  border-radius: 4px;
+}
+
 /* --- Figures --------------------------------------------------------------- */
 
 .bd-content figure {

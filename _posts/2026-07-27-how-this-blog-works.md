@@ -151,6 +151,46 @@ A `!video(...)` line on its own embeds YouTube, Vimeo or an `.mp4` file:
 !video(https://www.youtube.com/watch?v=VIDEO_ID)
 ```
 
+## Diagrams
+
+A fenced block tagged `mermaid` is drawn as a diagram instead of being printed
+as code:
+
+~~~text
+```mermaid
+flowchart LR
+    MD["_posts/*.md"] --> Build["build_index.py"]
+    Build --> Index["posts.json"]
+    Index --> Archive["blog.html"]
+    Index --> Reader["post.html"]
+```
+~~~
+
+which comes out as:
+
+```mermaid
+flowchart LR
+    MD["_posts/*.md"] --> Build["build_index.py"]
+    Build --> Index["posts.json"]
+    Index --> Archive["blog.html"]
+    Index --> Reader["post.html"]
+```
+
+Flowcharts, sequence, state, class and ER diagrams and Gantt charts all work —
+the fence is always `mermaid`, and the first word inside chooses the type.
+
+Two rules of mermaid's own that are easy to trip over:
+
+- **Quote any label with punctuation in it.** Parentheses and commas end the
+  label early otherwise: `Run["run(config, threshold)"]` draws, while
+  `Run[run(config, threshold)]` is a parse error that shows as a blank box.
+- **Break a line with `<br/>`, not `\n`.** A literal backslash-n is printed as
+  two characters.
+
+The library is around 3.5 MB, so it is fetched only for pages that actually
+contain a diagram — a post without one loads exactly as before. If the fetch
+fails or the diagram does not parse, the source is shown instead of a gap.
+
 ## Where things live
 
 | Path | What it is |

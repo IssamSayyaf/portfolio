@@ -152,6 +152,61 @@
     });
   }
 
+  /* ------------------------------------------------------------- diagrams */
+
+  /* mermaid is ~3.5 MB, so it is fetched only for posts that draw something.
+     The bundle assigns window.mermaid on load. */
+  var MERMAID_SRC = 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js';
+  var mermaidPromise = null;
+
+  function loadMermaid() {
+    if (window.mermaid) return Promise.resolve(window.mermaid);
+    if (mermaidPromise) return mermaidPromise;
+    mermaidPromise = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = MERMAID_SRC;
+      s.onload = function () {
+        window.mermaid ? resolve(window.mermaid) : reject(new Error('no mermaid global'));
+      };
+      s.onerror = function () { reject(new Error('mermaid failed to load')); };
+      document.head.appendChild(s);
+    });
+    return mermaidPromise;
+  }
+
+  function renderDiagrams() {
+    var nodes = Array.prototype.slice.call(article.querySelectorAll('pre.mermaid'));
+    if (!nodes.length) return;
+
+    /* Wait for Lato: mermaid sizes every box from the measured text, so drawing
+       before the webfont arrives leaves labels clipped by their own borders. */
+    var fonts = (document.fonts && document.fonts.ready) || Promise.resolve();
+
+    Promise.all([loadMermaid(), fonts]).then(function (results) {
+      var mermaid = results[0];
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: 'base',
+        fontFamily: 'Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif',
+        themeVariables: {
+          primaryColor: '#eaf3fa',
+          primaryBorderColor: '#0071bc',
+          primaryTextColor: '#212529',
+          lineColor: '#5a5a5a',
+          secondaryColor: '#f8f9fa',
+          tertiaryColor: '#f8f9fa',
+          fontSize: '14px'
+        }
+      });
+      return mermaid.run({ nodes: nodes });
+    }).catch(function () {
+      /* Offline, blocked CDN or a syntax error: fall back to showing the
+         source rather than an empty gap. */
+      nodes.forEach(function (n) { n.classList.add('mermaid-failed'); });
+    });
+  }
+
   /* ------------------------------------------------------------- rendering */
 
   function renderPost(post, markdown) {
@@ -176,6 +231,7 @@
 
     buildToc(result.headings);
     wireCopyButtons();
+    renderDiagrams();
 
     if (window.MathJax && window.MathJax.typesetPromise) {
       window.MathJax.typesetPromise([article]).catch(function () {});

@@ -92,8 +92,9 @@ Markdown supported by `assets/js/markdown.js`: headings with auto-anchors,
 bold/italic/code/strikethrough, links, `![alt](src "caption")` figures,
 `!video(url)` embeds, fenced code with language label + copy button,
 ` ```{note} ``` ` admonitions (`note` `tip` `warning` `important` `seealso`,
-plus `:class: dropdown` for collapsible), lists nested with two-space indents,
-blockquotes, tables, `$x$` and `$$…$$` maths via MathJax, `---` rules.
+plus `:class: dropdown` for collapsible), ` ```mermaid ``` ` diagrams, lists
+nested with two-space indents, blockquotes, tables, `$x$` and `$$…$$` maths via
+MathJax, `---` rules.
 
 ### Animations (Manim)
 
@@ -155,6 +156,10 @@ match the object it refers to elsewhere in the clip.
   private-use characters that were written to disk as **NUL bytes**.
 - `safeUrl()` rejects `javascript:`, `vbscript:` and non-image `data:` URLs in
   links, images and figures. Keep it wired into all three call sites.
+- ` ```mermaid ``` ` becomes `<pre class="mermaid">`, and `post.js` fetches the
+  mermaid bundle from jsDelivr **only if a page contains one** — it is ~3.5 MB,
+  so do not move it into a `<script>` tag in `post.html`. Nested fences are not
+  supported, so document the syntax inside a `~~~text` block, not a ``` one.
 - The sidebar search folds diacritics (`fold()` in `post.js`), so typing
   `unicode` matches a post titled `Ünïcode`.
 - The block loop has a deliberate "never stall" fallback in the paragraph

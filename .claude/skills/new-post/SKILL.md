@@ -49,6 +49,7 @@ Body syntax (all handled by `assets/js/markdown.js`, no library):
 | `!video(https://youtu.be/…)` | YouTube / Vimeo / `.mp4` embed |
 | ` ```c … ``` ` | code block with language label + copy button |
 | ` ```{note} Title … ``` ` | callout: `note` `tip` `warning` `important` `seealso` |
+| ` ```mermaid … ``` ` | diagram — flowchart, sequence, state, class, ER, Gantt |
 | `:class: dropdown` | first line inside a callout → collapsible |
 | `$x$`, `$$…$$` | maths via MathJax |
 | `- item` / `1. item` | lists, nest with two-space indents |
