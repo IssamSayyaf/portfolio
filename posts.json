@@ -1,7 +1,22 @@
 {
-  "generated": "2026-08-28T21:43:18+00:00",
-  "count": 6,
+  "generated": "2026-08-28T22:32:35+00:00",
+  "count": 7,
   "posts": [
+    {
+      "slug": "python-json-argparser-and-scripts",
+      "file": "_posts/2026-08-29-python-json-argparser-and-scripts.md",
+      "title": "Python json, argparser, and scripts",
+      "date": "2026-08-29",
+      "dateLabel": "August 29, 2026",
+      "year": 2026,
+      "tags": [
+        "python"
+      ],
+      "excerpt": "An ML project often starts with: That is good for exploration. For a reusable project, separate the terminal interface from the code that loads data, reads configuration, runs the model, and writes…",
+      "readTime": 3,
+      "draft": false,
+      "image": null
+    },
     {
       "slug": "tensorflow-cheatsheet",
       "file": "_posts/2026-08-28-tensorflow-cheatsheet.md",
@@ -104,7 +119,7 @@
         "writing"
       ],
       "excerpt": "Every post is one Markdown file in _posts/. This one doubles as a formatting reference — delete it once you have written your own.",
-      "readTime": 2,
+      "readTime": 3,
       "draft": false,
       "image": null
     }

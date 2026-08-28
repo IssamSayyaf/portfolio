@@ -6,6 +6,14 @@
     <description>Notes on time-series deep learning, embedded ML, firmware and signal processing.</description>
     <language>en</language>
     <item>
+      <title>Python json, argparser, and scripts</title>
+      <link>https://issamsayyaf.github.io/portfolio/post.html?p=python-json-argparser-and-scripts</link>
+      <guid isPermaLink="true">https://issamsayyaf.github.io/portfolio/post.html?p=python-json-argparser-and-scripts</guid>
+      <pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate>
+      <description>An ML project often starts with: That is good for exploration. For a reusable project, separate the terminal interface from the code that loads data, reads configuration, runs the model, and writes…</description>
+      <category>python</category>
+    </item>
+    <item>
       <title>TensorFlow cheatsheet</title>
       <link>https://issamsayyaf.github.io/portfolio/post.html?p=tensorflow-cheatsheet</link>
       <guid isPermaLink="true">https://issamsayyaf.github.io/portfolio/post.html?p=tensorflow-cheatsheet</guid>
