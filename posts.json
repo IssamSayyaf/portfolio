@@ -1,7 +1,25 @@
 {
-  "generated": "2026-07-30T11:46:30+00:00",
-  "count": 5,
+  "generated": "2026-08-28T21:43:18+00:00",
+  "count": 6,
   "posts": [
+    {
+      "slug": "tensorflow-cheatsheet",
+      "file": "_posts/2026-08-28-tensorflow-cheatsheet.md",
+      "title": "TensorFlow cheatsheet",
+      "date": "2026-08-28",
+      "dateLabel": "August 28, 2026",
+      "year": 2026,
+      "tags": [
+        "tensorflow",
+        "keras",
+        "deep learning",
+        "reference"
+      ],
+      "excerpt": "One page for the TensorFlow and Keras calls that come up in practice — tensors, layers, the three model APIs, training loops, tf.data, mixed precision, TFLite export and profiling. Written to be scrolled and copied from, not read end to end.",
+      "readTime": 5,
+      "draft": false,
+      "image": null
+    },
     {
       "slug": "timesnet-explained",
       "file": "_posts/2026-07-29-timesnet-explained.md",
