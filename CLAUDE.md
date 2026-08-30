@@ -157,8 +157,11 @@ match the object it refers to elsewhere in the clip.
 - `safeUrl()` rejects `javascript:`, `vbscript:` and non-image `data:` URLs in
   links, images and figures. Keep it wired into all three call sites.
 - Syntax colours come from **highlight.js**, fetched by `post.js` when a page has
-  a code block. The token palette is Pygments' default, written into `book.css`
-  — no hljs theme stylesheet is loaded, so change colours there. The common
+  a code block. The token palette is VS Code's **Light+**, written into
+  `book.css` — no hljs theme stylesheet is loaded, so change colours there. The
+  code background stays the book grey, not VS Code's white. `:has()` splits
+  declaration keywords (`def`, `class`, blue) from control ones (`if`, `import`,
+  purple), since highlight.js gives both the same class. The common
   bundle covers python, bash, c, json, yaml and toml (as `ini`); `groovy` and
   `powershell` are extra grammar files, pulled in only when a post uses them,
   and a new language outside the common set needs adding to `HLJS_EXTRA`. A

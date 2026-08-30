@@ -340,48 +340,54 @@ h3:hover .headerlink, h4:hover .headerlink { opacity: 0.55; }
 
 /* --- Syntax highlighting --------------------------------------------------- */
 
-/* highlight.js token classes, coloured with the Pygments "default" palette —
-   the same one Jupyter Book and sphinx-book-theme use, so highlighted code
-   matches the reference design rather than drifting towards a hljs theme.
-   No hljs stylesheet is loaded; these rules are the theme. */
+/* highlight.js token classes, coloured with the VS Code "Light+" palette — the
+   default light theme, so Python here reads the way it reads in the editor.
+   No hljs stylesheet is loaded; these rules are the theme. The code background
+   stays the book grey rather than VS Code's white, so a block still separates
+   from the page. */
 
 .bd-content pre code.hljs { background: none; padding: 0; }
 
 .bd-content .hljs-comment,
-.bd-content .hljs-quote           { color: #3d7b7b; font-style: italic; }
+.bd-content .hljs-quote           { color: #008000; }
 
-.bd-content .hljs-keyword,
-.bd-content .hljs-literal,
-.bd-content .hljs-selector-tag,
-.bd-content .hljs-name            { color: #008000; font-weight: 600; }
+/* VS Code splits keywords in two: control flow (if, for, return, import) is
+   purple, declarations (def, class) are blue. highlight.js gives them one
+   class, but a declaration is always followed by the name it introduces, so
+   :has() can tell them apart. Browsers without :has() colour them all purple,
+   which is still right for the majority. */
+.bd-content .hljs-keyword         { color: #af00db; }
+.bd-content .hljs-keyword:has(+ .hljs-title) { color: #00f; }
 
-.bd-content .hljs-built_in        { color: #008000; }
-.bd-content .hljs-type            { color: #b00040; }
+.bd-content .hljs-literal         { color: #00f; }            /* True, False, None */
+.bd-content .hljs-built_in        { color: #795e26; }
+.bd-content .hljs-type,
+.bd-content .hljs-title.class_    { color: #267f99; }
 
 .bd-content .hljs-string,
-.bd-content .hljs-regexp,
 .bd-content .hljs-symbol,
 .bd-content .hljs-bullet,
-.bd-content .hljs-meta .hljs-string { color: #ba2121; }
+.bd-content .hljs-doctag,
+.bd-content .hljs-meta .hljs-string { color: #a31515; }
+.bd-content .hljs-regexp          { color: #811f3f; }
 
-.bd-content .hljs-doctag          { color: #ba2121; font-style: italic; }
-
-.bd-content .hljs-number,
-.bd-content .hljs-operator,
-.bd-content .hljs-punctuation     { color: #666; }
+.bd-content .hljs-number          { color: #098658; }
+.bd-content .hljs-operator        { color: #000; }
 
 .bd-content .hljs-title,
-.bd-content .hljs-title.function_ { color: #00f; }
-.bd-content .hljs-title.class_    { color: #00f; font-weight: 600; }
-.bd-content .hljs-section         { color: #000080; font-weight: 600; }
+.bd-content .hljs-title.function_,
+.bd-content .hljs-meta            { color: #795e26; }         /* calls, decorators */
 
-.bd-content .hljs-meta            { color: #a22ff0; }
+.bd-content .hljs-params,
+.bd-content .hljs-variable,
+.bd-content .hljs-template-variable,
+.bd-content .hljs-property        { color: #001080; }
 
 .bd-content .hljs-attr,
-.bd-content .hljs-attribute       { color: #687822; }
+.bd-content .hljs-attribute       { color: #0451a5; }         /* JSON and YAML keys */
 
-.bd-content .hljs-variable,
-.bd-content .hljs-template-variable { color: #19177c; }
+.bd-content .hljs-name            { color: #800000; }
+.bd-content .hljs-section         { color: #000080; font-weight: 600; }
 
 .bd-content .hljs-addition        { color: #22863a; }
 .bd-content .hljs-deletion        { color: #b31d28; }
