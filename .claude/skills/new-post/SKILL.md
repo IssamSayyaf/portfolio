@@ -47,7 +47,7 @@ Body syntax (all handled by `assets/js/markdown.js`, no library):
 | `[text](url)` | link — external ones open in a new tab |
 | `![alt](images/x.png "Caption")` | figure with caption |
 | `!video(https://youtu.be/…)` | YouTube / Vimeo / `.mp4` embed |
-| ` ```c … ``` ` | code block with language label + copy button |
+| ` ```c … ``` ` | code block: language label, copy button, syntax highlighting |
 | ` ```{note} Title … ``` ` | callout: `note` `tip` `warning` `important` `seealso` |
 | ` ```mermaid … ``` ` | diagram — flowchart, sequence, state, class, ER, Gantt |
 | `:class: dropdown` | first line inside a callout → collapsible |

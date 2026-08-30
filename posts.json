@@ -1,7 +1,41 @@
 {
-  "generated": "2026-08-28T22:32:35+00:00",
-  "count": 7,
+  "generated": "2026-08-30T15:21:10+00:00",
+  "count": 13,
   "posts": [
+    {
+      "slug": "reinforcement-learning-guide",
+      "file": "_posts/2026-08-29-reinforcement-learning-guide.md",
+      "title": "Reinforcement learning, theory to practice",
+      "date": "2026-08-29",
+      "dateLabel": "August 29, 2026",
+      "year": 2026,
+      "tags": [
+        "reinforcement learning",
+        "deep learning",
+        "machine learning"
+      ],
+      "excerpt": "MDPs and the Bellman equation, then value iteration, Monte Carlo, Q-learning and SARSA on a gridworld you can run, then PPO, SAC and RLHF. Built around the one distinction that explains most of the difference between the algorithms — what each one bootstraps from.",
+      "readTime": 9,
+      "draft": false,
+      "image": null
+    },
+    {
+      "slug": "pytorch-cheatsheet",
+      "file": "_posts/2026-08-29-pytorch-cheatsheet.md",
+      "title": "PyTorch cheatsheet",
+      "date": "2026-08-29",
+      "dateLabel": "August 29, 2026",
+      "year": 2026,
+      "tags": [
+        "pytorch",
+        "deep learning",
+        "reference"
+      ],
+      "excerpt": "Tensors, autograd, the layer catalogue, the training loop written out in full, DataLoader, mixed precision, quantisation, ONNX export, TorchScript and the profiling and debugging tools — one page to scroll and copy from.",
+      "readTime": 6,
+      "draft": false,
+      "image": null
+    },
     {
       "slug": "python-json-argparser-and-scripts",
       "file": "_posts/2026-08-29-python-json-argparser-and-scripts.md",
@@ -14,6 +48,74 @@
       ],
       "excerpt": "An ML project often starts with: That is good for exploration. For a reusable project, separate the terminal interface from the code that loads data, reads configuration, runs the model, and writes…",
       "readTime": 3,
+      "draft": false,
+      "image": null
+    },
+    {
+      "slug": "python-basics-reference",
+      "file": "_posts/2026-08-29-python-basics-reference.md",
+      "title": "Python basics, in one page",
+      "date": "2026-08-29",
+      "dateLabel": "August 29, 2026",
+      "year": 2026,
+      "tags": [
+        "python",
+        "reference"
+      ],
+      "excerpt": "Strings, lists, dictionaries, control flow, exceptions, functions, files, imports, logging and the full operator table — the working subset of Python on a single scrollable page, with the aliasing and mutability traps that catch people flagged as they come up.",
+      "readTime": 3,
+      "draft": false,
+      "image": null
+    },
+    {
+      "slug": "pytest-for-a-python-project",
+      "file": "_posts/2026-08-29-pytest-for-a-python-project.md",
+      "title": "Pytest for a Python project",
+      "date": "2026-08-29",
+      "dateLabel": "August 29, 2026",
+      "year": 2026,
+      "tags": [
+        "python",
+        "testing",
+        "pytest"
+      ],
+      "excerpt": "A working setup rather than a tour of the API — project layout, the first test, parametrize, fixtures, mocking the network, and a testing strategy that keeps unit tests fast when the real data is a database of sensor recordings.",
+      "readTime": 3,
+      "draft": false,
+      "image": null
+    },
+    {
+      "slug": "mathematics-for-ml-cheatsheet",
+      "file": "_posts/2026-08-29-mathematics-for-ml-cheatsheet.md",
+      "title": "Mathematics for ML, a cheatsheet",
+      "date": "2026-08-29",
+      "dateLabel": "August 29, 2026",
+      "year": 2026,
+      "tags": [
+        "mathematics",
+        "machine learning",
+        "reference"
+      ],
+      "excerpt": "Linear algebra, calculus, probability, optimisation and information theory — the results that actually get used in machine learning, each with the NumPy that computes it and a note on why it matters. Written for revision, not for a first reading.",
+      "readTime": 13,
+      "draft": false,
+      "image": null
+    },
+    {
+      "slug": "jenkins-check-locally-then-push",
+      "file": "_posts/2026-08-29-jenkins-check-locally-then-push.md",
+      "title": "Jenkins — check locally, then push",
+      "date": "2026-08-29",
+      "dateLabel": "August 29, 2026",
+      "year": 2026,
+      "tags": [
+        "ci",
+        "jenkins",
+        "python",
+        "testing"
+      ],
+      "excerpt": "The loop that keeps CI useful — run the same checks locally that Jenkins will run, stage deliberately, push a branch, and open the pull request only when the build is green. With the pipelines for an algorithm project and for an ML one.",
+      "readTime": 4,
       "draft": false,
       "image": null
     },

@@ -73,7 +73,8 @@ The usual Markdown works: **bold**, *italic*, `inline code`, ~~strikethrough~~ a
 ## Code blocks
 
 Fence code with three backticks and a language name. The language label sits in
-the corner, and a copy button appears on hover:
+the corner, a copy button appears on hover, and the block is coloured by
+highlight.js in the Pygments palette the rest of the theme borrows:
 
 ```c
 static int mpu6050_read_raw(struct iio_dev *indio_dev,

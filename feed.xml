@@ -6,12 +6,72 @@
     <description>Notes on time-series deep learning, embedded ML, firmware and signal processing.</description>
     <language>en</language>
     <item>
+      <title>Reinforcement learning, theory to practice</title>
+      <link>https://issamsayyaf.github.io/portfolio/post.html?p=reinforcement-learning-guide</link>
+      <guid isPermaLink="true">https://issamsayyaf.github.io/portfolio/post.html?p=reinforcement-learning-guide</guid>
+      <pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate>
+      <description>MDPs and the Bellman equation, then value iteration, Monte Carlo, Q-learning and SARSA on a gridworld you can run, then PPO, SAC and RLHF. Built around the one distinction that explains most of the difference between the algorithms — what each one bootstraps from.</description>
+      <category>reinforcement learning</category>
+      <category>deep learning</category>
+      <category>machine learning</category>
+    </item>
+    <item>
+      <title>PyTorch cheatsheet</title>
+      <link>https://issamsayyaf.github.io/portfolio/post.html?p=pytorch-cheatsheet</link>
+      <guid isPermaLink="true">https://issamsayyaf.github.io/portfolio/post.html?p=pytorch-cheatsheet</guid>
+      <pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate>
+      <description>Tensors, autograd, the layer catalogue, the training loop written out in full, DataLoader, mixed precision, quantisation, ONNX export, TorchScript and the profiling and debugging tools — one page to scroll and copy from.</description>
+      <category>pytorch</category>
+      <category>deep learning</category>
+      <category>reference</category>
+    </item>
+    <item>
       <title>Python json, argparser, and scripts</title>
       <link>https://issamsayyaf.github.io/portfolio/post.html?p=python-json-argparser-and-scripts</link>
       <guid isPermaLink="true">https://issamsayyaf.github.io/portfolio/post.html?p=python-json-argparser-and-scripts</guid>
       <pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate>
       <description>An ML project often starts with: That is good for exploration. For a reusable project, separate the terminal interface from the code that loads data, reads configuration, runs the model, and writes…</description>
       <category>python</category>
+    </item>
+    <item>
+      <title>Python basics, in one page</title>
+      <link>https://issamsayyaf.github.io/portfolio/post.html?p=python-basics-reference</link>
+      <guid isPermaLink="true">https://issamsayyaf.github.io/portfolio/post.html?p=python-basics-reference</guid>
+      <pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate>
+      <description>Strings, lists, dictionaries, control flow, exceptions, functions, files, imports, logging and the full operator table — the working subset of Python on a single scrollable page, with the aliasing and mutability traps that catch people flagged as they come up.</description>
+      <category>python</category>
+      <category>reference</category>
+    </item>
+    <item>
+      <title>Pytest for a Python project</title>
+      <link>https://issamsayyaf.github.io/portfolio/post.html?p=pytest-for-a-python-project</link>
+      <guid isPermaLink="true">https://issamsayyaf.github.io/portfolio/post.html?p=pytest-for-a-python-project</guid>
+      <pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate>
+      <description>A working setup rather than a tour of the API — project layout, the first test, parametrize, fixtures, mocking the network, and a testing strategy that keeps unit tests fast when the real data is a database of sensor recordings.</description>
+      <category>python</category>
+      <category>testing</category>
+      <category>pytest</category>
+    </item>
+    <item>
+      <title>Mathematics for ML, a cheatsheet</title>
+      <link>https://issamsayyaf.github.io/portfolio/post.html?p=mathematics-for-ml-cheatsheet</link>
+      <guid isPermaLink="true">https://issamsayyaf.github.io/portfolio/post.html?p=mathematics-for-ml-cheatsheet</guid>
+      <pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate>
+      <description>Linear algebra, calculus, probability, optimisation and information theory — the results that actually get used in machine learning, each with the NumPy that computes it and a note on why it matters. Written for revision, not for a first reading.</description>
+      <category>mathematics</category>
+      <category>machine learning</category>
+      <category>reference</category>
+    </item>
+    <item>
+      <title>Jenkins — check locally, then push</title>
+      <link>https://issamsayyaf.github.io/portfolio/post.html?p=jenkins-check-locally-then-push</link>
+      <guid isPermaLink="true">https://issamsayyaf.github.io/portfolio/post.html?p=jenkins-check-locally-then-push</guid>
+      <pubDate>Sat, 29 Aug 2026 00:00:00 +0000</pubDate>
+      <description>The loop that keeps CI useful — run the same checks locally that Jenkins will run, stage deliberately, push a branch, and open the pull request only when the build is green. With the pipelines for an algorithm project and for an ML one.</description>
+      <category>ci</category>
+      <category>jenkins</category>
+      <category>python</category>
+      <category>testing</category>
     </item>
     <item>
       <title>TensorFlow cheatsheet</title>

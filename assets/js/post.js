@@ -152,6 +152,67 @@
     });
   }
 
+  /* ---------------------------------------------------------- highlighting */
+
+  /* highlight.js, fetched once per page that has a code block. The common
+     bundle covers python, bash, c, json, yaml and toml (as `ini`); groovy and
+     powershell are separate files, so they are only pulled in when a post
+     actually uses them. Token colours live in book.css. */
+  var HLJS_BASE = 'https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/';
+  var HLJS_EXTRA = { groovy: 1, powershell: 1 };
+  var hljsPromise = null;
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error('failed to load ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function loadHighlighter(extras) {
+    if (hljsPromise) return hljsPromise;
+    hljsPromise = loadScript(HLJS_BASE + 'highlight.min.js').then(function () {
+      if (!window.hljs) throw new Error('no hljs global');
+      /* Grammar files register themselves against window.hljs, so they can
+         only be fetched after the core has landed. */
+      return Promise.all(extras.map(function (name) {
+        return loadScript(HLJS_BASE + 'languages/' + name + '.min.js');
+      })).then(function () { return window.hljs; });
+    });
+    return hljsPromise;
+  }
+
+  function highlightCode() {
+    var blocks = Array.prototype.slice.call(
+      article.querySelectorAll('.highlight-wrapper pre > code[class^="language-"]'));
+    if (!blocks.length) return;
+
+    var extras = [];
+    blocks.forEach(function (el) {
+      var name = el.className.replace('language-', '');
+      if (HLJS_EXTRA[name] && extras.indexOf(name) === -1) extras.push(name);
+    });
+
+    loadHighlighter(extras).then(function (hljs) {
+      hljs.configure({ ignoreUnescapedHTML: true });
+      blocks.forEach(function (el) {
+        var name = el.className.replace('language-', '');
+        /* `text`, `gitignore` and anything hljs does not know are left alone
+           rather than guessed at — a wrong grammar colours code misleadingly,
+           which is worse than no colour. */
+        if (!hljs.getLanguage(name)) return;
+        try {
+          hljs.highlightElement(el);
+        } catch (e) { /* one bad block must not stop the rest */ }
+      });
+    }).catch(function () {
+      /* Offline or a blocked CDN: the code stays plain, which is legible. */
+    });
+  }
+
   /* ------------------------------------------------------------- diagrams */
 
   /* mermaid is ~3.5 MB, so it is fetched only for posts that draw something.
@@ -231,6 +292,7 @@
 
     buildToc(result.headings);
     wireCopyButtons();
+    highlightCode();
     renderDiagrams();
 
     if (window.MathJax && window.MathJax.typesetPromise) {

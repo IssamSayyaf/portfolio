@@ -148,11 +148,16 @@
     return html + '</figure>';
   }
 
+  /* The language becomes a `language-x` class so post.js can hand the block to
+     the highlighter. It is filtered to [a-z0-9+#-] rather than escaped, so
+     nothing from a fence's info string can break out of the attribute. */
   function codeBlock(lang, code) {
+    var slug = String(lang || '').toLowerCase().replace(/[^a-z0-9+#-]/g, '');
     return '<div class="highlight-wrapper">' +
            (lang ? '<span class="lang-label">' + escapeHtml(lang) + '</span>' : '') +
            '<button class="copybtn" type="button">Copy</button>' +
-           '<pre><code>' + escapeHtml(code) + '</code></pre></div>';
+           '<pre><code' + (slug ? ' class="language-' + slug + '"' : '') + '>' +
+           escapeHtml(code) + '</code></pre></div>';
   }
 
   /* The source is escaped, not parsed: mermaid reads it back with textContent,

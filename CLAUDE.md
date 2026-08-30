@@ -90,8 +90,8 @@ will be stale until it is run.
 
 Markdown supported by `assets/js/markdown.js`: headings with auto-anchors,
 bold/italic/code/strikethrough, links, `![alt](src "caption")` figures,
-`!video(url)` embeds, fenced code with language label + copy button,
-` ```{note} ``` ` admonitions (`note` `tip` `warning` `important` `seealso`,
+`!video(url)` embeds, fenced code with language label, copy button and syntax
+highlighting, ` ```{note} ``` ` admonitions (`note` `tip` `warning` `important` `seealso`,
 plus `:class: dropdown` for collapsible), ` ```mermaid ``` ` diagrams, lists
 nested with two-space indents, blockquotes, tables, `$x$` and `$$…$$` maths via
 MathJax, `---` rules.
@@ -156,6 +156,14 @@ match the object it refers to elsewhere in the clip.
   private-use characters that were written to disk as **NUL bytes**.
 - `safeUrl()` rejects `javascript:`, `vbscript:` and non-image `data:` URLs in
   links, images and figures. Keep it wired into all three call sites.
+- Syntax colours come from **highlight.js**, fetched by `post.js` when a page has
+  a code block. The token palette is Pygments' default, written into `book.css`
+  — no hljs theme stylesheet is loaded, so change colours there. The common
+  bundle covers python, bash, c, json, yaml and toml (as `ini`); `groovy` and
+  `powershell` are extra grammar files, pulled in only when a post uses them,
+  and a new language outside the common set needs adding to `HLJS_EXTRA`. A
+  fence whose language hljs does not know (`text`, `gitignore`) is deliberately
+  left uncoloured rather than guessed at.
 - ` ```mermaid ``` ` becomes `<pre class="mermaid">`, and `post.js` fetches the
   mermaid bundle from jsDelivr **only if a page contains one** — it is ~3.5 MB,
   so do not move it into a `<script>` tag in `post.html`. Nested fences are not
