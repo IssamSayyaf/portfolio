@@ -1,7 +1,47 @@
 {
-  "generated": "2026-12-28T14:45:12+00:00",
-  "count": 15,
+  "generated": "2026-12-28T14:56:21+00:00",
+  "count": 17,
   "posts": [
+    {
+      "slug": "polyphase-iir-explained",
+      "file": "_posts/2026-12-28-polyphase-iir-explained.md",
+      "title": "The polyphase IIR filter, explained from scratch",
+      "date": "2026-12-28",
+      "dateLabel": "December 28, 2026",
+      "year": 2026,
+      "tags": [
+        "dsp",
+        "filters",
+        "iir",
+        "halfband",
+        "polyphase",
+        "python"
+      ],
+      "excerpt": "Two chains of all-pass filters that remove nothing on their own become a sharp low-pass filter when you add them. Six coefficients take 48 kHz to 12 kHz with 60 dB of alias rejection. The price is phase. With a full comparison against the Kaiser FIR, CIC4 and halfband FIR.",
+      "readTime": 10,
+      "draft": false,
+      "image": null
+    },
+    {
+      "slug": "halfband-polyphase-explained",
+      "file": "_posts/2026-12-28-halfband-polyphase-explained.md",
+      "title": "The halfband polyphase filter, explained from scratch",
+      "date": "2026-12-28",
+      "dateLabel": "December 28, 2026",
+      "year": 2026,
+      "tags": [
+        "dsp",
+        "filters",
+        "fir",
+        "halfband",
+        "polyphase",
+        "python"
+      ],
+      "excerpt": "A halfband FIR filter has almost half of its taps equal to exactly zero, and one of its two polyphase branches is only a delay. Two of them take 48 kHz to 12 kHz with 10.5 multiplications per input sample, compared here with the Kaiser polyphase FIR and CIC4.",
+      "readTime": 9,
+      "draft": false,
+      "image": null
+    },
     {
       "slug": "cic-filter-explained",
       "file": "_posts/2026-12-28-cic-filter-explained.md",

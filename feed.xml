@@ -6,6 +6,32 @@
     <description>Notes on time-series deep learning, embedded ML, firmware and signal processing.</description>
     <language>en</language>
     <item>
+      <title>The polyphase IIR filter, explained from scratch</title>
+      <link>https://issamsayyaf.github.io/portfolio/post.html?p=polyphase-iir-explained</link>
+      <guid isPermaLink="true">https://issamsayyaf.github.io/portfolio/post.html?p=polyphase-iir-explained</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Two chains of all-pass filters that remove nothing on their own become a sharp low-pass filter when you add them. Six coefficients take 48 kHz to 12 kHz with 60 dB of alias rejection. The price is phase. With a full comparison against the Kaiser FIR, CIC4 and halfband FIR.</description>
+      <category>dsp</category>
+      <category>filters</category>
+      <category>iir</category>
+      <category>halfband</category>
+      <category>polyphase</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>The halfband polyphase filter, explained from scratch</title>
+      <link>https://issamsayyaf.github.io/portfolio/post.html?p=halfband-polyphase-explained</link>
+      <guid isPermaLink="true">https://issamsayyaf.github.io/portfolio/post.html?p=halfband-polyphase-explained</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A halfband FIR filter has almost half of its taps equal to exactly zero, and one of its two polyphase branches is only a delay. Two of them take 48 kHz to 12 kHz with 10.5 multiplications per input sample, compared here with the Kaiser polyphase FIR and CIC4.</description>
+      <category>dsp</category>
+      <category>filters</category>
+      <category>fir</category>
+      <category>halfband</category>
+      <category>polyphase</category>
+      <category>python</category>
+    </item>
+    <item>
       <title>The CIC filter, from one stage to CIC4</title>
       <link>https://issamsayyaf.github.io/portfolio/post.html?p=cic-filter-explained</link>
       <guid isPermaLink="true">https://issamsayyaf.github.io/portfolio/post.html?p=cic-filter-explained</guid>
