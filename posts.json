@@ -1,7 +1,45 @@
 {
-  "generated": "2026-08-30T15:33:23+00:00",
-  "count": 13,
+  "generated": "2026-12-28T14:45:12+00:00",
+  "count": 15,
   "posts": [
+    {
+      "slug": "cic-filter-explained",
+      "file": "_posts/2026-12-28-cic-filter-explained.md",
+      "title": "The CIC filter, from one stage to CIC4",
+      "date": "2026-12-28",
+      "dateLabel": "December 28, 2026",
+      "year": 2026,
+      "tags": [
+        "dsp",
+        "filters",
+        "cic",
+        "polyphase",
+        "python"
+      ],
+      "excerpt": "A downsampling filter with no multiplications and no stored coefficients. Built from a moving sum, one stage at a time up to CIC4, with worked numbers, bit growth, and a measured comparison against a polyphase FIR.",
+      "readTime": 9,
+      "draft": false,
+      "image": null
+    },
+    {
+      "slug": "polyphase-fir-explained",
+      "file": "_posts/2026-12-27-polyphase-fir-explained.md",
+      "title": "Polyphase FIR downsampling, explained from scratch",
+      "date": "2026-12-27",
+      "dateLabel": "December 27, 2026",
+      "year": 2026,
+      "tags": [
+        "dsp",
+        "filters",
+        "fir",
+        "polyphase",
+        "python"
+      ],
+      "excerpt": "Design a Kaiser-window FIR filter that takes a signal from 48 kHz to 12 kHz without aliasing, check it, fix it when the textbook estimate falls short, then split it into four phases so you never compute a sample you throw away.",
+      "readTime": 9,
+      "draft": false,
+      "image": null
+    },
     {
       "slug": "reinforcement-learning-guide",
       "file": "_posts/2026-08-29-reinforcement-learning-guide.md",

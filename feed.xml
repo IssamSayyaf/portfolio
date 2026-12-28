@@ -6,6 +6,30 @@
     <description>Notes on time-series deep learning, embedded ML, firmware and signal processing.</description>
     <language>en</language>
     <item>
+      <title>The CIC filter, from one stage to CIC4</title>
+      <link>https://issamsayyaf.github.io/portfolio/post.html?p=cic-filter-explained</link>
+      <guid isPermaLink="true">https://issamsayyaf.github.io/portfolio/post.html?p=cic-filter-explained</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A downsampling filter with no multiplications and no stored coefficients. Built from a moving sum, one stage at a time up to CIC4, with worked numbers, bit growth, and a measured comparison against a polyphase FIR.</description>
+      <category>dsp</category>
+      <category>filters</category>
+      <category>cic</category>
+      <category>polyphase</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>Polyphase FIR downsampling, explained from scratch</title>
+      <link>https://issamsayyaf.github.io/portfolio/post.html?p=polyphase-fir-explained</link>
+      <guid isPermaLink="true">https://issamsayyaf.github.io/portfolio/post.html?p=polyphase-fir-explained</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Design a Kaiser-window FIR filter that takes a signal from 48 kHz to 12 kHz without aliasing, check it, fix it when the textbook estimate falls short, then split it into four phases so you never compute a sample you throw away.</description>
+      <category>dsp</category>
+      <category>filters</category>
+      <category>fir</category>
+      <category>polyphase</category>
+      <category>python</category>
+    </item>
+    <item>
       <title>Reinforcement learning, theory to practice</title>
       <link>https://issamsayyaf.github.io/portfolio/post.html?p=reinforcement-learning-guide</link>
       <guid isPermaLink="true">https://issamsayyaf.github.io/portfolio/post.html?p=reinforcement-learning-guide</guid>
